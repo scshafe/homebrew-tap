@@ -1,21 +1,35 @@
 # Leyline Homebrew tap
 
-Install Leyline 1.1.0 on macOS 14 or later:
+Leyline runs on macOS 14 or later. Choose one installation method. Both install
+the `ley` command and supply `jq` for CLI diagnostics.
+
+## Signed app
+
+```sh
+brew install --cask scshafe/tap/leyline-app
+```
+
+Open Leyline in Applications. Use **Permissions and Diagnostics** in its menu
+to check Accessibility and Input Monitoring. The Cask uses the same notarized
+disk image as [Leyline’s releases](https://github.com/scshafe/leyline-wm/releases/latest).
+The app can check for updates using Sparkle.
+
+When migrating from the formula, run `brew unlink leyline` before installing
+the Cask. Open the new copy and confirm the switch. Check `command -v ley`
+for a previous per-user CLI. Settings and learned minimums are preserved.
+The first switch to Developer ID signing may require granting permissions again.
+
+## Build from source
 
 ```sh
 brew install scshafe/tap/leyline
 ley install --start
 ```
 
-Source builds need Swift 6 or newer from Xcode Command Line Tools. The formula
-uses the Command Line Tools Python for packaging and supplies jq for optional
-CLI diagnostics. The installer copies Leyline and Recovery to the user Applications directory and
-preserves local settings. Grant Accessibility and Input Monitoring to Leyline.
+This requires Swift 6 or newer and the Python supplied by Xcode Command Line
+Tools. The formula builds locally with ad hoc signing. Use the formula for
+manual updates. The installer copies Leyline and Recovery to the user
+Applications directory.
 
-See [Leyline](https://github.com/scshafe/leyline-wm) for usage, configuration and
-recovery instructions. Local builds are ad-hoc signed. Universal application
-previews and matching checksums are available on the
-[release page](https://github.com/scshafe/leyline-wm/releases/tag/v1.1.0).
-
-The formula is bound to the release's versioned source archive and SHA-256.
-This tap and Leyline use the MIT License.
+See [Leyline](https://github.com/scshafe/leyline-wm) for usage, configuration
+and recovery instructions. This tap and Leyline use the MIT License.
