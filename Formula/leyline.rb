@@ -1,9 +1,9 @@
 class Leyline < Formula
   desc "Native macOS window manager with per-Space controls"
   homepage "https://github.com/scshafe/leyline-wm"
-  url "https://github.com/scshafe/leyline-wm/releases/download/v1.0.6/leyline-1.0.6-source.tar.gz"
-  sha256 "c4fc0fee10e66404d601d5ef883ef13b3efb7887a1dff59faeda3532ddc4abea"
-  version "1.0.6"
+  url "https://github.com/scshafe/leyline-wm/releases/download/v1.0.7/leyline-1.0.7-source.tar.gz"
+  sha256 "36ac4ecef4307390936284760c18cd7225c124cff50ccee4fef8c67b26b08f58"
+  version "1.0.7"
   license "MIT"
   depends_on macos: :sonoma
   depends_on "jq"
@@ -28,6 +28,6 @@ class Leyline < Formula
   end
 
   test do
-    assert_match "1.0.6", shell_output("#{bin}/ley --version")
+    assert_match "1.0.7", shell_output("#{bin}/ley --version")
   end
 end
