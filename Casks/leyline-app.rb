@@ -1,6 +1,6 @@
 cask "leyline-app" do
-  version "1.4.0"
-  sha256 "48f499c8ac58890d0951bd2a6198a58d421f6cc684892dda59fb0bce80a45040"
+  version "1.5.0"
+  sha256 "42973345589a5e3173a8afadd8953e9e11387eb153b91634433b2ca819a2d742"
 
   url "https://github.com/scshafe/leyline-wm/releases/download/v#{version}/leyline-#{version}-macos-universal.dmg"
   name "Leyline"
